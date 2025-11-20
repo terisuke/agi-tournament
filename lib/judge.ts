@@ -28,6 +28,14 @@ function extractJSON(content: string): string {
 }
 
 /**
+ * モデルがresponse_format パラメータをサポートしているかチェック
+ * OpenAIとGoogleはサポート、AnthropicとX.AIは非サポート
+ */
+function supportsResponseFormat(modelId: ModelId): boolean {
+  return modelId.startsWith('openai/') || modelId.startsWith('google/');
+}
+
+/**
  * 審判AIに判定を依頼
  */
 export async function judgeMatch(
@@ -48,6 +56,21 @@ export async function judgeMatch(
   );
   
   try {
+    // モデルがresponse_formatをサポートしている場合のみ追加
+    const options: {
+      temperature: number;
+      max_tokens?: number;
+      response_format?: { type: string };
+    } = {
+      temperature: 0.3,
+      max_tokens: 8000,
+    };
+
+    // OpenAIとGoogleのみresponse_formatをサポート
+    if (supportsResponseFormat(match.judge)) {
+      options.response_format = { type: 'json_object' };
+    }
+
     const response = await chatCompletionWithRetry(
       apiKey,
       match.judge,
@@ -61,10 +84,7 @@ export async function judgeMatch(
           content: judgePrompt,
         },
       ],
-      {
-        temperature: 0.3,
-        response_format: { type: 'json_object' },
-      }
+      options
     );
 
     const rawContent = response.choices[0]?.message?.content || '{}';
