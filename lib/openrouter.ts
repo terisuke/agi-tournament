@@ -87,7 +87,7 @@ export async function checkModelAvailability(
 ): Promise<ModelAvailability> {
   try {
     // 簡単なテストリクエストを送信してモデルが利用可能か確認
-    // GPT-5（Azure経由）では最小値が16のため、16に設定
+    // GPT-5.1（Azure経由）では最小値が16のため、16に設定
     await chatCompletion(
       apiKey,
       modelId,

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an AGI Tournament application built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind 4. It orchestrates round-robin competitions between AI models (GPT-5, Grok 4.1, Gemini 3 Pro, Claude Sonnet 4.5) via OpenRouter API, where models compete on tasks, are judged by another model, and receive AGI capability scores based on the Chollet-Hernández-Cortés (CHC) framework.
+This is an AGI Tournament application built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind 4. It orchestrates round-robin competitions between AI models (GPT-5.1, Grok 4.1, Gemini 3 Pro, Claude Sonnet 4.5) via OpenRouter API, where models compete on tasks, are judged by another model, and receive AGI capability scores based on the Chollet-Hernández-Cortés (CHC) framework.
 
 ## Development Commands
 
@@ -91,7 +91,7 @@ This is an AGI Tournament application built with Next.js 16 (App Router), React 
   - Empty responses (`player1Response.trim()` or `player2Response.trim()` is empty)
   - Caught streaming errors (`stream1Error` or `stream2Error` is not null)
 - If either condition met, automatically falls back to non-streaming `executeMatch()`
-- This ensures GPT-5 or other models failing mid-stream still get responses via retry logic
+- This ensures GPT-5.1 or other models failing mid-stream still get responses via retry logic
 
 **Why This Matters:**
 - Before this fix, mid-stream errors were silently ignored → empty responses → "Both player responses are required" error

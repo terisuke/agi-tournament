@@ -4,7 +4,7 @@ Next.js + TypeScript + OpenRouter APIを使用した、AIモデル同士を競�
 
 ## 📖 プロジェクト概要
 
-このアプリケーションは、最新のAIモデル（GPT-5, Grok 4.1, Gemini 3 Pro, Claude Sonnet 4.5）を総当たり戦（Round-Robin）形式で対戦させ、**CHC理論（Chollet-Hernández-Cortés AGI Framework）** に基づいて審判AIが評価するシステムです。
+このアプリケーションは、最新のAIモデル（GPT-5.1, Grok 4.1, Gemini 3 Pro, Claude Sonnet 4.5）を総当たり戦（Round-Robin）形式で対戦させ、**CHC理論（Chollet-Hernández-Cortés AGI Framework）** に基づいて審判AIが評価するシステムです。
 
 ### 主な機能
 
@@ -109,7 +109,7 @@ agi-tournament/
 
 ## 🐛 開発中に遭遇したエラーと解決方法
 
-### エラー1: ストリーミング中のGPT-5空レスポンスエラー
+### エラー1: ストリーミング中のGPT-5.1空レスポンスエラー
 
 #### 問題
 
@@ -117,7 +117,7 @@ agi-tournament/
 Error: Both player responses are required for judging
 ```
 
-GPT-5でディベート対戦時に上記エラーが発生し、審判が実行されない。
+GPT-5.1でディベート対戦時に上記エラーが発生し、審判が実行されない。
 
 #### 原因
 
@@ -197,7 +197,7 @@ if (player1Empty || player2Empty || stream1Error || stream2Error) {
 
 - ✅ ストリーミングエラーが正しく検出される
 - ✅ エラー時は自動的に非ストリーミング版（指数バックオフリトライ付き）にフォールバック
-- ✅ GPT-5などのモデルで一時的なエラーが発生しても、確実に応答を取得できる
+- ✅ GPT-5.1などのモデルで一時的なエラーが発生しても、確実に応答を取得できる
 
 ### エラー2: TypeScript型推論エラー
 
@@ -512,7 +512,7 @@ if (finishReason) {
 **診断例**：
 ```
 [google/gemini-3-pro] Stream finished with reason: stop  // 正常終了
-⚠️  [openai/gpt-5] Response was truncated due to max_tokens limit!  // 切断警告
+⚠️  [openai/gpt-5.1] Response was truncated due to max_tokens limit!  // 切断警告
 ```
 
 ## 🎯 CHC理論（AGI評価基準）

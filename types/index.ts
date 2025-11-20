@@ -1,7 +1,7 @@
 // トーナメント関連の型定義
 
-export type ModelId = 
-  | 'openai/gpt-5'
+export type ModelId =
+  | 'openai/gpt-5.1'
   | 'x-ai/grok-4.1-fast'
   | 'google/gemini-3-pro-preview'
   | 'anthropic/claude-sonnet-4.5';
