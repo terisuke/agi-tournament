@@ -27,6 +27,7 @@ export default function Home() {
     setTournament,
     setCurrentMatch,
     updateMatch,
+    reset,
   } = useTournamentStore();
   const [isRunning, setIsRunning] = useState(false);
   const [showThemeSelector, setShowThemeSelector] = useState(false);
@@ -45,11 +46,18 @@ export default function Home() {
       alert('テーマを選択してください。');
       return;
     }
-    
+
     const newTournament = createTournament(theme);
     setTournament(newTournament);
     setCurrentMatch(null);
     setShowThemeSelector(false);
+  };
+
+  const handleReset = () => {
+    if (confirm('トーナメントをリセットしますか？APIキーは保持されます。')) {
+      reset();
+      setShowThemeSelector(false);
+    }
   };
 
   const handleRunNextMatch = async () => {
@@ -211,6 +219,15 @@ export default function Home() {
                     {isRunning ? '⏳ 実行中...' : '▶️ 次の対戦を実行'}
                   </button>
                 )}
+                {tournament && (
+                  <button
+                    onClick={handleReset}
+                    disabled={isRunning}
+                    className="px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold rounded-lg hover:from-red-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transition-all transform hover:scale-105"
+                  >
+                    🔄 リセット
+                  </button>
+                )}
                 <div className="flex-1">
                   {tournament && (
                     <span
@@ -266,9 +283,17 @@ export default function Home() {
                 {MODEL_DISPLAY_NAMES[tournament.winner]}
               </p>
               <p className="text-base text-yellow-900 font-bold mt-4 bg-white px-4 py-2 rounded-lg border-2 border-yellow-400 inline-block">
-                勝率: {((tournament.standings[0].wins / (tournament.standings[0].wins + tournament.standings[0].losses)) * 100).toFixed(1)}% | 
+                勝率: {((tournament.standings[0].wins / (tournament.standings[0].wins + tournament.standings[0].losses)) * 100).toFixed(1)}% |
                 平均AGIスコア: {tournament.standings[0].averageAgiScore.toFixed(1)}
               </p>
+              <div className="mt-6">
+                <button
+                  onClick={handleReset}
+                  className="px-8 py-4 bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold rounded-lg hover:from-red-700 hover:to-pink-700 shadow-xl transition-all transform hover:scale-105 text-lg"
+                >
+                  🔄 トーナメントをリセット
+                </button>
+              </div>
             </div>
           )}
         </div>

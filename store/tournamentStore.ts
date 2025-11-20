@@ -78,7 +78,10 @@ export const useTournamentStore = create<TournamentState>()(
           };
         }),
       
-      reset: () => set(initialState),
+      reset: () => set((state) => ({
+        ...initialState,
+        apiKey: state.apiKey, // APIキーは保持
+      })),
     }),
     {
       name: 'agi-tournament-storage',
