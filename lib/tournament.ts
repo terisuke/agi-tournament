@@ -118,23 +118,29 @@ export function calculateStandings(tournament: Tournament): ModelStanding[] {
   // 各対戦の結果を集計
   tournament.matches.forEach((match) => {
     if (!match.judgeResult) return;
-    
+
     const result = match.judgeResult;
     const winner = result.winner;
     const loser = winner === match.player1 ? match.player2 : match.player1;
-    
+
+    // 古いモデルID（gpt-5など）が残っている場合はスキップ
+    if (!standingsMap.has(winner) || !standingsMap.has(loser)) {
+      console.warn(`Skipping match with unknown model IDs: winner=${winner}, loser=${loser}`);
+      return;
+    }
+
     // 勝敗を記録
     const winnerStats = standingsMap.get(winner)!;
     winnerStats.wins++;
-    winnerStats.totalAgiScore += winner === match.player1 
-      ? result.agiScoreComparison.modelA 
+    winnerStats.totalAgiScore += winner === match.player1
+      ? result.agiScoreComparison.modelA
       : result.agiScoreComparison.modelB;
     winnerStats.matchCount++;
-    
+
     const loserStats = standingsMap.get(loser)!;
     loserStats.losses++;
-    loserStats.totalAgiScore += loser === match.player1 
-      ? result.agiScoreComparison.modelA 
+    loserStats.totalAgiScore += loser === match.player1
+      ? result.agiScoreComparison.modelA
       : result.agiScoreComparison.modelB;
     loserStats.matchCount++;
   });
